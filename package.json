@@ -4,12 +4,17 @@
   "description": "Local web app for converting AI answers with LaTeX formulas into editable Word documents.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "build": "ncc build server.js -o dist && node scripts/patch-dist.js",
+    "start": "node dist/index.js",
+    "start:source": "node server.js"
   },
   "dependencies": {
     "docx": "^9.6.1",
     "express": "^5.2.1",
     "mathjax-full": "^3.2.1",
     "xslt-processor": "^5.0.7"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.3"
   }
 }

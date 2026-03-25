@@ -1,4 +1,5 @@
 const express = require("express");
+const fs = require("fs");
 const path = require("path");
 
 const { parseContent } = require("./src/contentParser");
@@ -10,6 +11,20 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const MAX_INPUT_SIZE = 100000;
 
+const resolveAppRoot = () => {
+  const candidates = [
+    __dirname,
+    path.resolve(__dirname, ".."),
+    process.cwd(),
+  ];
+
+  return (
+    candidates.find((candidate) => fs.existsSync(path.join(candidate, "public"))) || __dirname
+  );
+};
+
+const APP_ROOT = resolveAppRoot();
+
 const getSafeContent = (value) =>
   typeof value === "string" ? value.slice(0, MAX_INPUT_SIZE) : "";
 
@@ -19,7 +34,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json({ limit: "2mb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(APP_ROOT, "public")));
 
 app.get("/api/status", (_req, res) => {
   res.json(getMathEngineStatus());

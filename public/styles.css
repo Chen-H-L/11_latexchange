@@ -236,6 +236,7 @@ code {
   border-radius: var(--radius-xl);
   background: var(--panel);
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
