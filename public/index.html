@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaTeXChange | LaTeX 公式转 Word</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__row">
+          <div>
+            <p class="eyebrow">LaTeXChange</p>
+            <h1>LaTeX 公式转 Word，本地就能用</h1>
+          </div>
+          <div class="hero__actions">
+            <button class="ghost-pill" type="button" id="sampleTopBtn">加载示例</button>
+            <button class="ghost-pill" type="button" id="helpBtn">使用说明</button>
+            <span class="solid-pill">无需登录注册</span>
+          </div>
+        </div>
+        <p class="hero__copy">
+          把 AI 给你的解答直接粘贴进来，先预览，再导出
+          <code>.docx</code>。常见的行内公式、独立公式、标题和列表都能一起处理。
+        </p>
+        <div class="hero__meta">
+          <span>支持 AI 回答粘贴</span>
+          <span>支持 LaTeX 公式预览</span>
+          <span>导出 Word 可编辑公式</span>
+        </div>
+      </header>
+
+      <section class="step-strip">
+        <div class="step-chip"><strong>1</strong><span>粘贴 AI 内容</span></div>
+        <div class="step-arrow">→</div>
+        <div class="step-chip"><strong>2</strong><span>点击一键转换</span></div>
+        <div class="step-arrow">→</div>
+        <div class="step-chip"><strong>3</strong><span>预览后下载 Word</span></div>
+        <div class="engine-state" id="engineState">正在检查 Word 公式引擎…</div>
+      </section>
+
+      <main class="workspace">
+        <section class="panel panel--input">
+          <div class="panel__head">
+            <div>
+              <h2>LaTeX 公式转换</h2>
+              <p>适合把 ChatGPT、Kimi、DeepSeek 等工具生成的答案直接转成 Word。</p>
+            </div>
+            <button class="ghost-button" type="button" id="sampleBtn">插入示例</button>
+          </div>
+
+          <div class="tool-tabs" aria-label="功能切换">
+            <button class="tool-tab is-active" type="button">LaTeX 公式转 Word</button>
+            <button class="tool-tab" type="button" disabled>AI 内容转 Word</button>
+            <button class="tool-tab" type="button" disabled>Mermaid 转文档</button>
+            <button class="tool-tab" type="button" disabled>图片公式转文字</button>
+          </div>
+
+          <label class="sr-only" for="sourceInput">输入需要转换的内容</label>
+          <textarea
+            id="sourceInput"
+            spellcheck="false"
+            placeholder="把 AI 输出的内容粘贴到这里，例如：&#10;&#10;设函数 $f(x)=x^2+2x+1$，其顶点坐标为 $(-1,0)$。&#10;&#10;$$x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$$"
+          ></textarea>
+
+          <div class="input-toolbar">
+            <button class="ghost-button" type="button" id="clearBtn">清空</button>
+            <div class="counter" id="charCount">0 / 100000</div>
+            <div class="input-tip">支持 <code>$...$</code>、<code>$$...$$</code>、<code>\(...\)</code>、<code>\[...\]</code></div>
+          </div>
+
+          <div class="panel__foot">
+            <div class="message-bar" id="messageBar">粘贴内容后点击“一键转换”，右侧会显示预览。</div>
+            <button class="primary-button" type="button" id="convertBtn">一键转换</button>
+          </div>
+        </section>
+
+        <section class="panel panel--preview">
+          <div class="panel__head">
+            <div>
+              <h2>预览与结果</h2>
+              <p>这里会展示转换后的排版效果，确认无误后即可下载 Word。</p>
+            </div>
+          </div>
+
+          <div class="preview-surface" id="previewSurface">
+            <div class="preview-placeholder">
+              <p>预览会显示在这里</p>
+              <span>建议先用示例内容试一下，再替换成你自己的 AI 输出。</span>
+            </div>
+          </div>
+
+          <div class="panel__foot panel__foot--preview">
+            <div class="message-bar message-bar--subtle" id="downloadHint">
+              导出的文件为 <code>.docx</code>，公式会尽量写成 Word 可编辑公式。
+            </div>
+            <button class="primary-button" type="button" id="downloadBtn" disabled>下载 Word</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

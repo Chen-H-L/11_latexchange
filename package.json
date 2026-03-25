@@ -1,0 +1,15 @@
+{
+  "name": "latexchange",
+  "version": "1.0.0",
+  "description": "Local web app for converting AI answers with LaTeX formulas into editable Word documents.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "docx": "^9.6.1",
+    "express": "^5.2.1",
+    "mathjax-full": "^3.2.1",
+    "xslt-processor": "^5.0.7"
+  }
+}
